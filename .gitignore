@@ -1,0 +1,5 @@
+# Keep SQLite databases and local secrets out of public Git
+data/
+.env
+__pycache__/
+*.pyc

@@ -1,264 +1,913 @@
 <!DOCTYPE html>
-
-
-
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <title>Vandalia Lanes Bowling Alley</title>
-
-  <link rel="stylesheet" href="./files/style.css" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
- 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sriracha&display=swap" rel="stylesheet">
-
-
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vandalia Lanes | Bowling Alley &amp; Diner — Vandalia, MO</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+  <meta name="description" content="Vandalia Lanes is an 8-lane bowling center and casual diner at 1201 Highway P, Vandalia, MO. Explore our full menu, request bowling times &amp; private parties, read Google reviews, and get in touch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-
-<body class="sriracha-regular">
-  <div class="grid_container">
-      <div class="headerfooter_fixed">
-        <nav class="nav">
-          <div class="nav_logo"><a href="#data_reserve_section" class="nav_home"><img class="home_logo" src="files/vandalia_lanes_logo.png"></a></div>
-          <a href="#" class="nav_hamburger">
-            <span class="nav_hamburger_line"></span>
-            <span class="nav_hamburger_line"></span>
-            <span class="nav_hamburger_line"></span>
-          </a>
-          <div class="nav_menu">
-            <ul>
-              <!--
-              <li class="nav_menu_link"><a href="index.html#data_reserve_section">Reserve a Lane</a></li> -->
-              <li class="nav_menu_link"><a href="index.html#food_menu_slide_cards">Food Menu</a></li>
-              <li class="nav_menu_link"><a href="index.html#about_owners_slide_cards">About The Owners</a></li>
-              <li class="nav_menu_link"><a href="index.html#reviews">Review Us</a></li>
-              <li class="nav_menu_link"><a href="index.html#footer_root">Contact Us</a></li>
-            </ul>
-          </div>
-        </nav>
-        <div class="bg"></div>
+<body>
+  <!-- Top Status & Info Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="siteStatusBanner"><strong>Private Parties &amp; Booked Events Welcome</strong> &mdash; Call or check Facebook for latest open-play status</span>
       </div>
-      <div id="data_reserve_section">
-        <div class="website_pic">
-          <img class="group_pic" src="files/group_picture_at_bowling.jpg" alt="Group picture of family and Vamdalia Lanes">
-        </div>
-        
-        
-               
+      <div class="top-bar-links">
+        <a href="tel:5738287731">(573) 828-7731</a>
+        <span class="sep" aria-hidden="true">&bull;</span>
+        <button type="button" class="location-trigger link-btn" data-open-maps>1201 Highway P, Vandalia, MO</button>
       </div>
-      <div id="food_menu_slide_cards">
-        <h2 id="menu_header">Menu (Click On Details For More Information)</h2>
-        <div class="row">
-            <div class="col-sm">
-                <div class="food-box border border-dark">
-                    <h4>Burgers (Is Paired With Fries)</h4>
-                    <Summary><p>Hamburger $8</p></Summary>
-                    <details><p>L, T, O, P</p>
-                    <p>Add Cheese .50 / Swiss 1.00</p>
-                    <p>Extra Burgur Patty 2.00, Egg 1.00</p></details>
-                    <p>Bacon CheeseBurger $10</p>
-                    <details><p>Bacon, American Cheese:</p></details>
-                    <p>Mushroom Swiss $9.50</p>
-                    <details><p>Mushrooms And Swiss Cheese</p></details>
-                    <p>Patty Melt On Rye $9</p>
-                    <details><p>N/A</p></details>
-                    <p>Pork Burger $8</p>
-                    <details><p>L, T, O, P</p>
-                    <p>Add Cheese .50 / Swiss 1.00</p></details>
-    
-                </div>
-                <div class="food-box border border-dark">
-                    <h4>Salads</h4>
-                    <p>Chicken Salad $10</p>
-                    <details><p>Grilled Or Fired Chicken Breast</p>
-                    <p>L, T, O, Shredded Cheese</p></details>
-                    <p>Chef Salad $10</p>
-                    <details><p>Ham, Turkey, Bacon L,T,O, Shredded Cheese and Boiled Egg</p></details>
-                    <p>Side Salad $4</p>
-                    <details><p>Lettuce, Tomatoe, Shredded Cheese</p></details>
-                    <br>
-                </div>
-            </div>
-            <div class="col-sm">
-                <div class="food-box border border-dark">
-                    <h4>Sandwhiches (Is Paired With Fries)</h4>
-                    <p>Chicken Breast $9</p>
-                    <details><p>L, T, O, P</p><p>Grilled or Fired</p><p>Add Cheese .50 / Swiss 1.00</p></details>
-                    <p>Fish Sandwhich $9</p>
-                    <details><p>L, T, O, P:</p></details>
-                    <p>1/2 Pork Tenderloin $9</p>
-                    <details><p>Texas Toast or Bun L, T, O, P</p></details>
-                    <p>Club Sandwhich $10</p>   
-                    <details><p>Bacon, Ham, Turkey on Toast</p></details>  
-                    <p>BLT $8</p>
-                    <details>On Texas Toast</details>         
-                    <p>Chili Dogs With Cheese $8</p>
-                    
-                </div>
-                <div class="food-box border border-dark">
-                    <h4>Beverages</h4>
-                    <p>Soft Drink $2</p>               
-                    <p>Tea $2</p>
-                    <p>Draft Beer $2.50</p>
-                    <p>Bottle Beer $3.50</p>
-                </div>
-            </div>
-            <div class="col-sm">
-              <div class="food-box border border-dark">
-                  <h4>Basket (Is Paired With Fries)</h4>
-                  <br>
-                  <p>2-Piece Chicken Strips $7</p>
-                  <details><p>Fried, BBQ, or Buffalo Style</p></details>
-                  <br>
-                  <p>4-Piece Chicken Strips $12</p>
-                  <details><p>Fried, BBQ, or Buffalo Style</p></details>    
-                  <br><br><br><br>      
-              </div>
-              <div class="food-box border border-dark">
-                  <h4>Kids Menu</h4>
-                  <br>
-                  <p>Cheeseburger $6</p>
-                  <br>
-                  <p>Hot Dog $6</p>
-                  <br>
-                  <p>6-Piece Chicken Nuggets $6</p>
-                  <br>
-                  <p>Grilled Cheese $6</p>
-              </div>
-          </div>
-          <div class="col-sm">
-            <div class="food-box border border-dark">
-                <h4>Appetizers </h4>
-                <p>Breaded Mushrooms $9</p>
-                <p>Basket Of Fries $5</p>
-                <p>Basket Of Onion Rings $9</p>
-                <p>Chicken Wings $7</p>  
-                <p>Boneless Wings $6</p>
-                <p>Jalapeno Poppers $8</p>
-                <p>Mozzarella Sticks $8</p>           
-            </div>
-            <div class="food-box border border-dark">
-                <h4>Pizza</h4>
-                <p>Personal 10" Cheese Pizza $8</p>
-                <details><p>Add Meat Toppings $.75 / Veggies $.50</p></details>
-                <p>Family 16" Cheese Pizza $12</p>
-                <details><p>Add Meat Toppings $1.50 / Veggies $1.00</p></details>
-                <p>Toppings</p>
-                <details>Pepperoni, Ham, Sausage, Bacon, Mushrroms, Bell Peppers, Onions, Black Olives</details>
-
-            </div>
-        </div>
-        </div>       
-      </div>
-      <div id="about_owners_slide_cards">
-        <div id="Owner">
-          <div class="clearfix">
-            <img src="files/wayne_janice_picture.jpg" alt="Bowling Alley" class="float-right">
-            <p class="about_par">
-              Wayne and Janice, longtime residents of Missouri, were enjoying their well-earned retirement when they decided to embark on an exciting new chapter in their lives. Having always shared a passion for bringing people together, they saw an opportunity to turn their dream into reality. When they came across a vacant building in the heart of town, they immediately envisioned its potential. With determination and a shared love for their community, they took a leap of faith and purchased the space, transforming it into a vibrant bowling alley that would become a cornerstone of local entertainment.
-
-            </p>
-          <p class="about_par">
-            Their vision was not just about creating a place to bowl—it was about fostering a welcoming environment where families and friends could gather, celebrate, and build lasting memories. They poured their hearts into every detail, from the polished, state-of-the-art lanes to the cozy seating areas that encouraged camaraderie. Over time, their bowling alley evolved into more than just a recreational venue; it became a beloved community hub where people of all ages could come together, compete, and share in the joy of the game.
-
-          </p>
-          <p class="about_par">
-            But it wasn't just the lanes that kept guests coming back. Wayne and Janice had always believed that great food played a key role in bringing people together. They carefully crafted a menu that quickly became a local favorite, featuring everything from mouthwatering burgers made with fresh, high-quality ingredients to their signature homemade desserts, which customers swore were the best in town. Whether it was a family enjoying a weekend outing, league players celebrating a win, or friends catching up over a meal, their bowling alley offered something special for everyone.
-
-
-          </p>
-          <p class="about_par">
-            What truly set their establishment apart, however, was the warmth and hospitality that Wayne and Janice brought to the business. Their friendly smiles and genuine care for their customers made every visit feel like a gathering among friends. They took the time to get to know their regulars, share stories, and ensure that everyone who walked through their doors felt welcome. Their unwavering dedication to their guests turned first-time visitors into loyal patrons and helped cement the bowling alley's reputation as a cherished part of the community.
-
-
-          </p>
-          <p class="about_par">
-            As the years have passed, Wayne and Janice's bowling alley has grown into a symbol of hard work, perseverance, and the power of community. Their journey is a testament to the idea that following one’s passion, embracing new challenges, and creating spaces that bring people together can lead to something truly extraordinary. Through their love for the game, their delicious food, and their boundless generosity, they have built not just a business, but a legacy—one that continues to bring joy to generations of families, friends, and neighbors.
-
-          </p>
-          </div>
-        </div>
-      </div>
-      <div id="reviews">
-        <br>
-        <div class="flex_review_container">
-          
-        </div>
-        <div class="user_container">
-          <h2>Want to write a review?</h2>
-          <div class="rating">
-              <span id="rating">0</span>/5
-          </div>
-          <div class="stars" id="stars">
-              <span class="star" data-value="1">★</span>
-              <span class="star" data-value="2">★</span>
-              <span class="star" data-value="3">★</span>
-              <span class="star" data-value="4">★</span>
-              <span class="star" data-value="5">★</span>
-          </div>
-          <p>Share your review:</p>
-          <textarea id="review"
-                  placeholder="Write your review here">
-          </textarea>
-          <button id="submit">Submit</button>
-          <div class="reviews" id="reviews">
-          </div>
-      </div>
-
-      </div>
-      <div id="footer_root">
-        <!-- created container for contact information -->
-        <div class="container">
-         <!-- set the div for the actual area for contact information -->
-         <div class="row" id="Contact">
-             <!-- title of the contact protion -->
-             <h3>Contact Us</h3>
-         </div>
-         <div class="row">
-           <div class="col">
-             <!-- comtact information -->
-             <p><b>Email: </b><a href="mailto:wb1075@rallstech.com">wb1075@rallstech.com</a></p>
-             <p><b>Phone: </b><a href="callto:6024991075">(602) 499-1075</a></p>
-             <p><b>Software Engineer:</b> <a href="mailto:Lds295@nau.edu">Luke Shahan</a></p>
-
-           </div>
-           <div class="col">
-             <!-- address -->
-             <p><b>Address</b></p>
-             <p>1201 Highway P, Vandalia MO 63382</p>
-             <div class="row">
-               <div class="col">
-                 <!-- embed the address here buy just pressing the share button on google maps and clicking embed -->
-                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6174.38142794051!2d-91.49901489999999!3d39.3066003!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87dc353432dfcd51%3A0xe1fbe5950ed8e798!2s1201%20Hwy%20P%2C%20Vandalia%2C%20MO%2063382!5e0!3m2!1sen!2sus!4v1733191077617!5m2!1sen!2sus" width="400" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-             </div>
-           </div>
-           <div class="col">
-             <!-- hours of operation -->
-             <p><b>Hours of Operation</b></p>
-             <ul class="list-group list-group-flush">
-               <li class="list-group-item">Monday:    6am-9pm</li>
-               <li class="list-group-item">Tuesday:   6am-9pm</li>
-               <li class="list-group-item">Wednesday: 6am-9pm</li>
-               <li class="list-group-item">Thursday:  6am-9pm</li>
-               <li class="list-group-item">Friday:    6am-10pm</li>
-               <li class="list-group-item">Saturday:  6am-10pm</li>
-               <li class="list-group-item">Sunday:    Closed</li>
-             </ul>
-           </div>
-         </div>
-       </div>
-     </div>
-
-
+    </div>
   </div>
-  
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script src="files/index.js" defer></script>
-  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Sticky Header / Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Vandalia Lanes Home">
+        <img src="assets/images/vandalia-logo.png" alt="Vandalia Lanes Official Logo" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#schedule" class="nav-link">Bowl Time</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#about" class="nav-link">About &amp; Owners</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#schedule" class="btn btn-primary btn-sm">Request a Lane</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="nav-mobile" id="mobileNav" aria-label="Mobile Navigation">
+      <a href="#menu" class="mobile-link">Full Food Menu</a>
+      <a href="#schedule" class="mobile-link">Request Bowl Time</a>
+      <a href="#gallery" class="mobile-link">Food &amp; Alley Gallery</a>
+      <a href="#about" class="mobile-link">About &amp; Owners</a>
+      <a href="#reviews" class="mobile-link">Google &amp; Guest Reviews</a>
+      <a href="#contact" class="mobile-link">Contact &amp; Hours</a>
+      <div class="mobile-cta-wrap">
+        <a href="tel:5738287731" class="btn btn-outline-light btn-block">Call (573) 828-7731</a>
+        <a href="#schedule" class="btn btn-primary btn-block">Request a Lane</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="assets/images/strike-emblem.jpg" alt="" class="hero-bg-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-copy reveal">
+          <img src="assets/images/vandalia-logo.png" alt="Vandalia Lanes Official Logo" class="hero-official-logo" />
+          <div class="hero-pill">
+            <span>8 Classic Lanes</span>
+            <span class="pill-dot"></span>
+            <span>Vandalia, Missouri</span>
+          </div>
+          <h1>Good Times, Great Food &amp; <span>Small-Town Strikes</span></h1>
+          <p class="hero-lead">
+            Welcome to Vandalia Lanes &mdash; an 8-lane bowling center and hometown diner on 1.5 acres off Highway P. Gather the family for booked parties, hearty breakfasts, fresh burgers, homestyle dinner plates, and our famous $10 Friday Fish Fry.
+          </p>
+          <div class="hero-cta">
+            <a href="#schedule" class="btn btn-primary btn-lg">
+              <span>Request Bowl Time</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#menu" class="btn btn-glass btn-lg">Explore Diner Menu</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <strong>Dine-In &bull; Takeout &bull; Delivery</strong>
+              <span>Freshly cooked to order</span>
+            </div>
+            <div class="meta-divider" aria-hidden="true"></div>
+            <button type="button" class="meta-item meta-btn location-trigger" data-open-maps>
+              <strong>1201 Highway P &rarr;</strong>
+              <span>Open in Google or Apple Maps</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay-1">
+          <div class="hero-card">
+            <div class="hero-card-img-wrap">
+              <img src="assets/images/lanes-interior.jpg" alt="Inside Vandalia Lanes showing the 8 wooden bowling lanes, red and navy walls, and seating area" />
+              <span class="hero-badge">8 Lanes &bull; Automatic Scoring</span>
+            </div>
+            <div class="hero-card-body">
+              <div class="hero-card-row">
+                <div>
+                  <p class="eyebrow-sm">Local Favorite</p>
+                  <h3>Friday Fish Fry &mdash; $10</h3>
+                </div>
+                <span class="price-tag">$10</span>
+              </div>
+              <p class="hero-card-desc">Two golden fillets served with your choice of two classic sides. Plus burgers, sandwiches, dinner plates, and breakfast favorites.</p>
+              <a href="#menu" class="text-link">Browse Full Menu &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Feature Strip -->
+    <section class="highlights">
+      <div class="container">
+        <div class="highlights-grid">
+          <div class="highlight-card reveal">
+            <div class="highlight-icon" aria-hidden="true">&#127923;</div>
+            <h3>8 Bowling Lanes</h3>
+            <p>Classic family-friendly lanes with modern scoring consoles, comfortable seating, and ball racks for every age.</p>
+          </div>
+          <div class="highlight-card reveal reveal-delay-1">
+            <div class="highlight-icon" aria-hidden="true">&#127828;</div>
+            <h3>Full On-Site Diner</h3>
+            <p>Burgers, hand-breaded tenderloins, homestyle dinner plates, kids meals, and hearty breakfasts cooked fresh.</p>
+          </div>
+          <div class="highlight-card reveal reveal-delay-2">
+            <div class="highlight-icon" aria-hidden="true">&#127881;</div>
+            <h3>Parties &amp; Catering</h3>
+            <p>Host birthday parties, youth nights, or private events with dedicated lane time and hot party food spreads.</p>
+          </div>
+          <div class="highlight-card reveal reveal-delay-3">
+            <div class="highlight-icon" aria-hidden="true">&#128666;</div>
+            <h3>Dine-In, Takeout &amp; Delivery</h3>
+            <p>Enjoy your meal lane-side, pick up on your way home, or call <a href="tel:5738287731">(573) 828-7731</a> for local delivery.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Announcements Banner (Populated when Admin posts an active announcement) -->
+    <section class="announcements-section" id="announcementsSection" hidden>
+      <div class="container">
+        <div class="announcements-list" id="announcementsList"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Digital Menu Section (Compact Left/Right Carousel) -->
+    <section class="section section-light section-compact" id="menu">
+      <div class="container">
+        <div class="section-header section-header-compact reveal">
+          <span class="eyebrow">Fresh From Our Kitchen</span>
+          <h2>Vandalia Lanes Menu</h2>
+          <p class="section-subtitle">
+            Filter by category or search below, then use the arrows to glide smoothly through our menu &amp; prices.
+          </p>
+        </div>
+
+        <!-- Slim Featured Specials Bar -->
+        <div class="special-banner special-banner-slim reveal">
+          <div class="special-banner-content">
+            <span class="special-tag">House Specials</span>
+            <h3 id="specialBannerTitle">Famous $10 Friday Fish Fry &amp; Daily Dinner Plates ($10&ndash;$12)</h3>
+            <p id="specialBannerDesc">Two crispy fillets &amp; two sides every Friday Fish Fry, plus comfort dinners, party taco bars &amp; breakfast (6:30&ndash;11:00 a.m.).</p>
+          </div>
+          <a href="tel:5738287731" class="btn btn-gold btn-sm">Call: (573) 828-7731</a>
+        </div>
+
+        <!-- Menu Controls: Category Tabs + Search -->
+        <div class="menu-controls reveal">
+          <div class="menu-tabs" role="tablist" aria-label="Menu Categories" id="menuTabs">
+            <button class="menu-tab active" role="tab" aria-selected="true" data-category="all">All Items</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-category="burgers">Burgers</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-category="sandwiches">Sandwiches</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-category="baskets-kids">Baskets &amp; Kids</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-category="breakfast">Breakfast</button>
+            <button class="menu-tab" role="tab" aria-selected="false" data-category="specials">Specials &amp; Drinks</button>
+          </div>
+
+          <div class="menu-search-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="menuSearch" class="menu-search" placeholder="Search burgers, omelettes, fish..." aria-label="Search menu items" />
+          </div>
+        </div>
+
+        <!-- Compact Menu Carousel Shell -->
+        <div class="carousel-shell menu-carousel-shell reveal" id="menuCarouselShell">
+          <div class="carousel-topbar">
+            <div class="carousel-meta">
+              <h3 class="carousel-heading" id="menuSlideTitle">Burgers with Fries</h3>
+              <span class="carousel-subnote" id="menuSlideNote">All burgers served with fries unless noted</span>
+            </div>
+            <div class="carousel-nav">
+              <span class="carousel-counter" id="menuSlideCounter">1 / 1</span>
+              <button type="button" class="carousel-arrow" id="menuPrevBtn" aria-label="Previous menu page">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+              <button type="button" class="carousel-arrow" id="menuNextBtn" aria-label="Next menu page">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="carousel-viewport" id="menuViewport">
+            <div class="carousel-track" id="menuTrack" aria-live="polite"></div>
+          </div>
+
+          <div class="carousel-dots" id="menuDots" role="tablist" aria-label="Menu pages"></div>
+        </div>
+
+        <div class="menu-footnote reveal">
+          <p><strong>L, T, O, P</strong> = Lettuce, Tomato, Onion, Pickle. Kitchen closes 1 hr before lanes. Call <a href="tel:5738287731">(573) 828-7731</a> for daily specials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule / Request Bowl Time Section (Coming Soon Overlay Active) -->
+    <section class="section section-dark coming-soon-section coming-soon-active" id="schedule">
+      <div class="coming-soon-overlay" id="scheduleComingSoonOverlay">
+        <div class="coming-soon-card">
+          <span class="coming-soon-pill">Coming Soon</span>
+          <h3>Online Lane Scheduling Coming Soon</h3>
+          <p>We're finalizing our online lane booking details with the owners. In the meantime, call <a href="tel:5738287731">(573) 828-7731</a> or message us on Facebook to book a party or check lane availability!</p>
+          <a href="tel:5738287731" class="btn btn-gold btn-sm">Call (573) 828-7731</a>
+        </div>
+      </div>
+      <div class="container coming-soon-blur-target">
+        <div class="section-header section-header-light reveal">
+          <span class="eyebrow eyebrow-gold">Reserve Your Lanes</span>
+          <h2>Request Bowl Time &amp; Parties</h2>
+          <p class="section-subtitle">
+            Planning a birthday celebration, family night, or private group event? Pick your preferred date, time, and lanes below &mdash; we'll immediately alert our team by email and text to confirm.
+          </p>
+        </div>
+
+        <div class="status-notice reveal">
+          <div class="status-notice-icon" aria-hidden="true">&#8505;</div>
+          <div id="bookingNoticeText">
+            <strong>Booking &amp; Operating Notice:</strong> Vandalia Lanes has been listed as closed until further notice for general walk-ins while operating for <strong>booked parties and private events</strong>. Submitting a request saves it directly to our active schedule and alerts our team.
+          </div>
+        </div>
+
+        <div class="schedule-layout">
+          <!-- Interactive Booking Form -->
+          <form class="booking-form reveal" id="bookingForm" novalidate>
+            <div class="form-group">
+              <label class="form-label">1. Select Event Type</label>
+              <div class="choice-grid" id="eventTypeGroup">
+                <button type="button" class="choice-pill active" data-value="Private Party / Birthday">
+                  <span class="choice-title">Party / Birthday</span>
+                  <span class="choice-sub">Booked event</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="Open Bowling Request">
+                  <span class="choice-title">Open Bowling</span>
+                  <span class="choice-sub">Casual play</span>
+                </button>
+                <button type="button" class="choice-pill" data-value="Group / League Outing">
+                  <span class="choice-title">Group Outing</span>
+                  <span class="choice-sub">Teams &amp; clubs</span>
+                </button>
+              </div>
+              <input type="hidden" id="eventType" name="eventType" value="Private Party / Birthday" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="bowlDate">2. Preferred Date</label>
+                <input type="date" id="bowlDate" name="bowlDate" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="bowlerCount">3. Estimated Bowlers</label>
+                <input type="number" id="bowlerCount" name="bowlerCount" class="form-input" min="1" max="48" value="6" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">4. Preferred Time Window</label>
+              <div class="time-slots" id="timeSlotGroup">
+                <button type="button" class="time-slot" data-time="11:00 AM">11:00 AM</button>
+                <button type="button" class="time-slot" data-time="1:00 PM">1:00 PM</button>
+                <button type="button" class="time-slot active" data-time="3:00 PM">3:00 PM</button>
+                <button type="button" class="time-slot" data-time="5:00 PM">5:00 PM</button>
+                <button type="button" class="time-slot" data-time="6:30 PM">6:30 PM</button>
+                <button type="button" class="time-slot" data-time="8:00 PM">8:00 PM</button>
+              </div>
+              <input type="hidden" id="bowlTime" name="bowlTime" value="3:00 PM" />
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="laneRange">5. Number of Lanes Needed (1&ndash;8)</label>
+                <span class="lane-badge" id="laneCountLabel">2 Lanes</span>
+              </div>
+              <div class="availability-status" id="availabilityStatus">Checking live lane availability...</div>
+              <input type="range" id="laneRange" name="lanes" min="1" max="8" value="2" class="lane-slider" />
+              <div class="lane-visualizer" id="laneVisualizer" aria-hidden="true"></div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">6. Diner &amp; Party Food Interest (Optional)</label>
+              <div class="checkbox-pills">
+                <label class="check-pill">
+                  <input type="checkbox" name="foodAddon" value="Burgers & Baskets" />
+                  <span>Burgers &amp; Baskets</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="foodAddon" value="Friday Fish Fry" />
+                  <span>Friday Fish Fry</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="foodAddon" value="Party Taco Bar / Catering" />
+                  <span>Party Taco Bar</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="foodAddon" value="Kids Meals" />
+                  <span>Kids Meals</span>
+                </label>
+                <label class="check-pill">
+                  <input type="checkbox" name="foodAddon" value="Breakfast / Coffee" />
+                  <span>Breakfast / Coffee</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="guestName">Your Name *</label>
+                <input type="text" id="guestName" name="guestName" class="form-input" placeholder="e.g., Jordan Smith" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guestPhone">Phone Number *</label>
+                <input type="tel" id="guestPhone" name="guestPhone" class="form-input" placeholder="(573) 555-0199" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="guestEmail">Email Address (for Receipt) *</label>
+                <input type="email" id="guestEmail" name="guestEmail" class="form-input" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="duration">Session Length</label>
+                <select id="duration" name="duration" class="form-input">
+                  <option value="1 Hour">1 Hour</option>
+                  <option value="2 Hours" selected>2 Hours</option>
+                  <option value="3 Hours">3 Hours</option>
+                  <option value="4 Hours (Full Party)">4 Hours (Full Party)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="shoeRentals">Bowling Shoe Rentals Needed (Optional &mdash; $<span id="shoeRateLabel">3.00</span>/pair)</label>
+              <input type="number" id="shoeRentals" name="shoeRentals" class="form-input" min="0" max="48" value="0" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bookingNotes">Special Requests or Notes</label>
+              <textarea id="bookingNotes" name="bookingNotes" rows="3" class="form-input" placeholder="Bumpers needed, shoe sizes, birthday cake table, dietary notes..."></textarea>
+            </div>
+
+            <div class="pay-at-door-box">
+              <strong>Pay at the Door:</strong> No online payment is collected today. Please pay <strong>right when you walk in the door</strong> for your scheduled appointment. You will receive an email &amp; text receipt with your estimated total.
+            </div>
+
+            <div class="form-error" id="bookingError" role="alert" aria-live="assertive"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="bookingSubmitBtn">Review &amp; Confirm Appointment</button>
+          </form>
+
+          <!-- Live Booking Summary Sidebar -->
+          <aside class="booking-summary reveal reveal-delay-1">
+            <div class="summary-card">
+              <div class="summary-header">
+                <span class="eyebrow-sm">Live Estimate &amp; Summary</span>
+                <h3>Your Lane Reservation</h3>
+              </div>
+
+              <dl class="summary-list">
+                <div class="summary-row">
+                  <dt>Event Type</dt>
+                  <dd id="sumEventType">Private Party / Birthday</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Date</dt>
+                  <dd id="sumDate">Select a date</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Time &amp; Length</dt>
+                  <dd id="sumTime">3:00 PM (2 Hours)</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Lanes Requested</dt>
+                  <dd id="sumLanes">2 of 8 Lanes</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Bowlers &amp; Shoes</dt>
+                  <dd id="sumBowlers">6 Bowlers &bull; 0 Shoes</dd>
+                </div>
+                <div class="summary-row">
+                  <dt>Diner Interest</dt>
+                  <dd id="sumFood">None selected</dd>
+                </div>
+              </dl>
+
+              <div class="summary-total-box">
+                <div class="summary-total-row">
+                  <span>Lane Time (<span id="sumRateDetail">$20/lane/hr</span>)</span>
+                  <strong id="sumLaneCost">$80.00</strong>
+                </div>
+                <div class="summary-total-row">
+                  <span>Shoe Rentals</span>
+                  <strong id="sumShoeCost">$0.00</strong>
+                </div>
+                <div class="summary-total-grand">
+                  <span>Est. Total Due at Door</span>
+                  <strong id="sumGrandTotal">$80.00</strong>
+                </div>
+                <p class="summary-pay-note">Pay right when you walk in the door for your scheduled appointment. Food ordered on site is paid separately.</p>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <!-- Cookie-Based Personal Active Schedules (No Login Required) -->
+              <div class="my-schedules-box" id="mySchedulesBox">
+                <div class="my-schedules-head">
+                  <strong>My Active Schedules</strong>
+                  <span class="cookie-mini-tag">Saved via Cookies</span>
+                </div>
+                <div id="mySchedulesList" class="my-schedules-list">
+                  <p class="muted" style="margin:0;">Your upcoming appointments booked on this device will appear here.</p>
+                </div>
+              </div>
+
+              <div class="summary-divider"></div>
+
+              <div class="summary-help">
+                <p><strong>Receipt Sent Automatically</strong></p>
+                <p class="muted">After confirming, you'll receive a receipt by email and text message with your total and appointment details.</p>
+                <div class="summary-actions">
+                  <a href="tel:5738287731" class="btn btn-outline-light btn-block">Call (573) 828-7731</a>
+                  <a href="https://www.facebook.com/p/Vandalia-Lanes-61557663705724/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost-light btn-block">Message on Facebook</a>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Life at Vandalia Lanes — Compact Left/Right Photo Carousel -->
+    <section class="section section-light section-compact" id="gallery">
+      <div class="container">
+        <div class="gallery-header-bar reveal">
+          <div>
+            <span class="eyebrow">Inside Vandalia Lanes</span>
+            <h2>Food, Parties &amp; Good Company</h2>
+          </div>
+          <div class="carousel-nav">
+            <span class="carousel-counter" id="galleryCounter">1 / 6</span>
+            <button type="button" class="carousel-arrow" id="galleryPrevBtn" aria-label="Previous photos">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-arrow" id="galleryNextBtn" aria-label="Next photos">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-carousel-viewport reveal" id="galleryViewport">
+          <div class="gallery-carousel-track" id="galleryTrack">
+            <figure class="gallery-slide">
+              <img src="assets/images/community-group.jpg" alt="Local youth and student group smiling together on the lanes at Vandalia Lanes" loading="lazy" />
+              <figcaption>
+                <strong>Group &amp; Youth Nights</strong>
+                <span>Teams, schools, and birthday parties right on the lanes</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-slide">
+              <img src="assets/images/exterior-sign.jpg" alt="Vandalia Lanes exterior brick entrance and official banner sign" loading="lazy" />
+              <figcaption>
+                <strong>1201 Highway P</strong>
+                <span>Our welcoming front entrance in Vandalia, MO</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-slide">
+              <img src="assets/images/dinner-plate.jpg" alt="Homestyle dinner plate with stuffed bell pepper, mashed potatoes and gravy, green beans, and buttered biscuit" loading="lazy" />
+              <figcaption>
+                <strong>Homestyle Dinner Plates</strong>
+                <span>Scratch-made comfort specials ($10&ndash;$12)</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-slide">
+              <img src="assets/images/bbq-chicken.jpg" alt="Glazed BBQ chicken plate served with sweet corn on the cob" loading="lazy" />
+              <figcaption>
+                <strong>BBQ Chicken &amp; Sides</strong>
+                <span>Savory specials fresh from the kitchen</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-slide">
+              <img src="assets/images/party-spread.jpg" alt="Hot party catering taco bar with seasoned meat, rice, beans, cheese, lettuce, and tomatoes" loading="lazy" />
+              <figcaption>
+                <strong>Party Catering &amp; Taco Bars</strong>
+                <span>Custom hot food spreads for private events</span>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-slide">
+              <img src="assets/images/cold-drinks.jpg" alt="Stocked beverage cooler with cold beers, seltzers, and sodas at Vandalia Lanes" loading="lazy" />
+              <figcaption>
+                <strong>Ice-Cold Cooler</strong>
+                <span>Refreshing drinks to pair with your games</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="carousel-dots" id="galleryDots" role="tablist" aria-label="Gallery slides"></div>
+      </div>
+    </section>
+
+    <!-- About & Owners Section -->
+    <section class="section section-cream" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="photo-stack">
+              <figure class="photo-main">
+                <img src="assets/images/hall-of-fame.jpg" alt="Vandalia Lanes community Hall of Fame portrait wall, bowling ball racks, and seating area" loading="lazy" />
+                <figcaption>Our Vandalia Hall of Fame wall &mdash; celebrating decades of local bowlers.</figcaption>
+              </figure>
+              <figure class="photo-accent">
+                <img src="assets/images/exterior-sign.jpg" alt="Vandalia Lanes exterior entrance sign on Highway P" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+
+          <div class="about-copy reveal reveal-delay-1">
+            <span class="eyebrow">Our Story &amp; Heritage</span>
+            <h2>A Hometown Gathering Place in Vandalia</h2>
+            <p>
+              Located on 1.5 acres at <button type="button" class="inline-location-btn location-trigger" data-open-maps>1201 Highway P</button>, Vandalia Lanes (also remembered by longtime locals alongside Ten Pin Family Fun Center) has been a beloved corner of Vandalia for generations of families, league bowlers, and neighbors looking for a warm meal.
+            </p>
+            <p>
+              With 8 classic lanes, a proud community Hall of Fame portrait wall, and a full-service diner kitchen serving everything from early-morning biscuits &amp; gravy to Friday night fish fries, our mission has always been simple: bring people together over good food and friendly competition.
+            </p>
+
+            <!-- Owners Spotlight Card -->
+            <div class="owners-card">
+              <div class="owners-card-header">
+                <div class="owners-avatar" aria-hidden="true">VL</div>
+                <div>
+                  <span class="eyebrow-sm">Meet the Owners</span>
+                  <h3 id="ownersTitle">Local Ownership &amp; Hospitality</h3>
+                </div>
+              </div>
+              <p id="ownersBio">
+                Vandalia Lanes is locally owned and operated by dedicated Vandalia community members who reopened the center and kitchen in <strong>2024</strong> with a passion for keeping small-town recreation and homestyle cooking alive.
+              </p>
+              <p class="owners-note" id="ownersQuote">
+                From hosting neighborhood birthday parties and youth nights to flipping fresh burgers and brewing hot coffee at 6:30 a.m., the owners take pride in greeting every guest like family.
+              </p>
+              <div class="owners-stats">
+                <div class="stat-box">
+                  <strong>8</strong>
+                  <span>Bowling Lanes</span>
+                </div>
+                <div class="stat-box">
+                  <strong>1.5</strong>
+                  <span>Acres on Hwy P</span>
+                </div>
+                <div class="stat-box">
+                  <strong>2024</strong>
+                  <span>Diner Re-Launch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google & Guest Reviews Section (Coming Soon Overlay Active) -->
+    <section class="section section-light coming-soon-section coming-soon-active" id="reviews">
+      <div class="coming-soon-overlay" id="reviewsComingSoonOverlay">
+        <div class="coming-soon-card coming-soon-card-light">
+          <span class="coming-soon-pill">Coming Soon</span>
+          <h3>Live Google Reviews Coming Soon</h3>
+          <p>We're connecting our official Google Reviews feed so guest ratings update here automatically. Check back soon or view us on Google!</p>
+          <a href="https://www.google.com/search?kgmid=%2Fg%2F11w9lgc_43" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">View Vandalia Lanes on Google</a>
+        </div>
+      </div>
+      <div class="container coming-soon-blur-target">
+        <div class="reviews-top reveal">
+          <div class="section-header section-header-left">
+            <span class="eyebrow">Google &amp; Community Voices</span>
+            <h2>Guest Reviews</h2>
+            <p class="section-subtitle">Auto-syncing Google Reviews paired with hometown feedback from Vandalia neighbors and party guests.</p>
+          </div>
+
+          <div class="rating-overview">
+            <div class="rating-score" id="avgRating">4.9</div>
+            <div class="rating-meta">
+              <div class="stars-display" id="avgStars" aria-label="4.9 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <span id="reviewCountLabel">Based on 6 reviews</span>
+              <span class="google-sync-pill" id="googleSyncStatus">Google Reviews Ready</span>
+            </div>
+            <div class="rating-actions">
+              <a id="googleReviewsLink" href="https://www.google.com/search?kgmid=%2Fg%2F11w9lgc_43" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">View on Google</a>
+              <button type="button" class="btn btn-primary btn-sm" id="toggleReviewFormBtn">Write a Review</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Write a Review Form -->
+        <div class="review-form-panel" id="reviewFormPanel" hidden>
+          <form class="review-form" id="reviewForm" novalidate>
+            <div class="review-form-head">
+              <h3>Share Your Experience at Vandalia Lanes</h3>
+              <button type="button" class="close-btn" id="closeReviewFormBtn" aria-label="Close review form">&times;</button>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reviewerName">Your Name *</label>
+                <input type="text" id="reviewerName" class="form-input form-input-light" placeholder="e.g., Taylor M." required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reviewCategory">What did you enjoy?</label>
+                <select id="reviewCategory" class="form-input form-input-light">
+                  <option value="Food & Diner">Food &amp; Diner</option>
+                  <option value="Bowling">Bowling</option>
+                  <option value="Private Party">Private Party</option>
+                  <option value="Atmosphere">Atmosphere &amp; Service</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Your Rating *</label>
+              <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Select star rating">
+                <button type="button" class="star-btn active" data-rating="1" aria-label="1 star">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="2" aria-label="2 stars">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="3" aria-label="3 stars">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="4" aria-label="4 stars">&#9733;</button>
+                <button type="button" class="star-btn active" data-rating="5" aria-label="5 stars">&#9733;</button>
+              </div>
+              <input type="hidden" id="reviewRating" value="5" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="reviewText">Your Review *</label>
+              <textarea id="reviewText" rows="3" class="form-input form-input-light" placeholder="Tell others about the food, lanes, or service..." required></textarea>
+            </div>
+
+            <div class="form-error form-error-light" id="reviewError" role="alert"></div>
+
+            <div class="review-form-actions">
+              <button type="submit" class="btn btn-primary">Post Review</button>
+              <button type="button" class="btn btn-outline" id="cancelReviewBtn">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Review Category Filters -->
+        <div class="review-filters reveal" id="reviewFilters">
+          <button class="filter-chip active" data-filter="all">All Reviews</button>
+          <button class="filter-chip" data-filter="Google Review">Google Reviews</button>
+          <button class="filter-chip" data-filter="Food & Diner">Food &amp; Diner</button>
+          <button class="filter-chip" data-filter="Bowling">Bowling</button>
+          <button class="filter-chip" data-filter="Private Party">Private Party</button>
+          <button class="filter-chip" data-filter="Atmosphere">Atmosphere</button>
+        </div>
+
+        <!-- Reviews Grid (Populated by app.js) -->
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contact, Hours & Location Section -->
+    <section class="section section-dark" id="contact">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <span class="eyebrow eyebrow-gold">Get In Touch</span>
+          <h2>Visit or Contact Vandalia Lanes</h2>
+          <p class="section-subtitle">
+            Have a question about party bookings, takeout, delivery, or current operating status? Reach out by phone, email, Facebook Messenger, or the form below.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left Column: Info Cards & Hours -->
+          <div class="contact-info reveal">
+            <div class="info-cards">
+              <div class="info-card info-card-clickable location-trigger" data-open-maps role="button" tabindex="0" aria-label="Open 1201 Highway P, Vandalia, MO in Google Maps or Apple Maps">
+                <span class="info-label">Location (Click for Directions)</span>
+                <h3>1201 Highway P</h3>
+                <p>Vandalia, MO 63382</p>
+                <div class="info-links">
+                  <a href="https://www.google.com/maps/search/?api=1&query=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Google Maps &rarr;</a>
+                  <a href="https://maps.apple.com/?q=Vandalia+Lanes&address=1201+Highway+P,+Vandalia,+MO+63382&ll=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Apple Maps &rarr;</a>
+                </div>
+              </div>
+
+              <div class="info-card">
+                <span class="info-label">Phone</span>
+                <h3><a href="tel:5738287731">(573) 828-7731</a></h3>
+                <p>Alternate: <a href="tel:5738282984">(573) 828-2984</a></p>
+                <span class="service-badges">Dine-in &bull; Takeout &bull; Delivery</span>
+              </div>
+
+              <div class="info-card">
+                <span class="info-label">Email &amp; Social</span>
+                <h3><a href="mailto:wb1075@rallstech.com">wb1075@rallstech.com</a></h3>
+                <p>Messenger: Vandalia Lanes</p>
+                <div class="info-links">
+                  <a href="https://www.facebook.com/p/Vandalia-Lanes-61557663705724/" target="_blank" rel="noopener noreferrer">Facebook Page &rarr;</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Typical Hours Card -->
+            <div class="hours-card">
+              <div class="hours-header">
+                <h3>Typical Operating Hours</h3>
+                <span class="hours-pill">Call to Confirm</span>
+              </div>
+              <div id="closureHoursNotice" class="closure-hours-notice" hidden></div>
+              <ul class="hours-list">
+                <li><span>Monday &ndash; Thursday</span><strong id="hoursMonThu">11:00 AM &ndash; 9:00 PM</strong></li>
+                <li><span>Friday &ndash; Saturday</span><strong id="hoursFriSat">11:00 AM &ndash; 10:00 PM</strong></li>
+                <li><span>Sunday</span><strong id="hoursSun">12:00 PM &ndash; 6:00 PM</strong></li>
+                <li><span>Breakfast (when operating)</span><strong id="hoursBreakfast">6:30 AM &ndash; 11:00 AM</strong></li>
+              </ul>
+              <p class="hours-note">
+                Kitchen typically closes one hour before the lanes close. Please check our <a href="https://www.facebook.com/p/Vandalia-Lanes-61557663705724/" target="_blank" rel="noopener noreferrer">Facebook page</a> or call for the latest status on open play, private party bookings, and center updates.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Column: Contact Form + Map -->
+          <div class="contact-right reveal reveal-delay-1">
+            <form class="contact-form" id="contactForm" novalidate>
+              <h3>Send Us a Message</h3>
+              <p class="muted">We'll reply as soon as possible by phone or email.</p>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="contactName">Name *</label>
+                  <input type="text" id="contactName" class="form-input" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="contactEmail">Email or Phone *</label>
+                  <input type="text" id="contactEmail" class="form-input" placeholder="Email or phone number" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactTopic">Topic</label>
+                <select id="contactTopic" class="form-input">
+                  <option value="Party / Event Inquiry">Party / Event Inquiry</option>
+                  <option value="Food / Takeout / Delivery">Food / Takeout / Delivery</option>
+                  <option value="Hours & Availability">Hours &amp; Availability</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contactMessage">Message *</label>
+                <textarea id="contactMessage" rows="4" class="form-input" placeholder="How can we help you?" required></textarea>
+              </div>
+
+              <div class="form-error" id="contactError" role="alert"></div>
+
+              <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+            </form>
+
+            <!-- Embedded Map + Quick Map Launchers -->
+            <div class="map-card">
+              <div class="map-frame">
+                <iframe
+                  title="Map of Vandalia Lanes at 1201 Highway P, Vandalia, MO 63382"
+                  src="https://www.openstreetmap.org/export/embed.html?bbox=-91.50909%2C39.3016%2C-91.48909%2C39.3116&amp;layer=mapnik&amp;marker=39.3066%2C-91.49909"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                ></iframe>
+              </div>
+              <div class="map-launch-bar">
+                <a href="https://www.google.com/maps/search/?api=1&query=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">Open in Google Maps</a>
+                <a href="https://maps.apple.com/?q=Vandalia+Lanes&address=1201+Highway+P,+Vandalia,+MO+63382&ll=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm">Open in Apple Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (No Admin Link Anywhere — Completely Hidden) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/vandalia-logo.png" alt="Vandalia Lanes" class="footer-logo-img" />
+        <p><button type="button" class="link-btn location-trigger" data-open-maps>1201 Highway P, Vandalia, MO 63382</button> &bull; <a href="tel:5738287731">(573) 828-7731</a></p>
+        <p class="footer-services">Dine-In &bull; Takeout &bull; Delivery &bull; Booked Parties</p>
+      </div>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#schedule">Bowl Time</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">
+        &copy; <span id="currentYear">2026</span> Vandalia Lanes. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Google Maps & Apple Maps Location Chooser Modal -->
+  <div class="modal-backdrop" id="mapsModal" hidden role="dialog" aria-modal="true" aria-labelledby="mapsModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon modal-icon-map" aria-hidden="true">&#128205;</div>
+      <h3 id="mapsModalTitle">Get Directions to Vandalia Lanes</h3>
+      <p>1201 Highway P, Vandalia, MO 63382</p>
+      <div class="maps-chooser-grid">
+        <a href="https://www.google.com/maps/search/?api=1&query=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block">
+          Open in Google Maps
+        </a>
+        <a href="https://maps.apple.com/?q=Vandalia+Lanes&address=1201+Highway+P,+Vandalia,+MO+63382&ll=39.3066,-91.49909" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-block">
+          Open in Apple Maps
+        </a>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" id="closeMapsModalBtn" style="margin-top: 1rem;">Close</button>
+    </div>
+  </div>
+
+  <!-- Pre-Booking Review & Confirmation Modal -->
+  <div class="modal-backdrop" id="preConfirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="preConfirmTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-icon modal-icon-review" aria-hidden="true">&#128203;</div>
+      <h3 id="preConfirmTitle">Review &amp; Confirm Your Appointment</h3>
+      <p>Please double-check your details below before scheduling in case anything was missed.</p>
+      <div class="modal-details" id="preConfirmDetails"></div>
+      <div class="pay-at-door-modal-note">
+        <strong>Payment Reminder:</strong> Your estimated total is due <strong>right when you walk in the door</strong> for your scheduled appointment. You will receive an email &amp; text receipt upon confirming.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="editBookingBtn">Go Back &amp; Edit</button>
+        <button type="button" class="btn btn-primary" id="finalConfirmBookingBtn">Confirm &amp; Schedule</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation / Receipt Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">&#10003;</div>
+      <h3 id="modalTitle">Appointment Confirmed!</h3>
+      <p id="modalBody"></p>
+      <div class="modal-details" id="modalDetails"></div>
+      <div class="modal-actions">
+        <a id="modalMailtoBtn" href="#" class="btn btn-primary">Send Copy via Email</a>
+        <button type="button" class="btn btn-outline" id="closeModalBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cookie Notice Banner (First Visit — No Login Page, Cookie-Only Memory) -->
+  <div class="cookie-banner" id="cookieBanner" hidden role="dialog" aria-label="Cookie notice">
+    <div class="cookie-banner-inner">
+      <div class="cookie-banner-copy">
+        <strong>We Use Cookies to Remember Your Schedules</strong>
+        <p>Vandalia Lanes does not require a customer account or login page. Cookies are the only way this app remembers your information so you can view <strong>only your own active bowling schedules</strong> when you visit.</p>
+      </div>
+      <div class="cookie-banner-actions">
+        <button type="button" class="btn btn-gold btn-sm" id="acceptCookiesBtn">Accept Cookies</button>
+        <button type="button" class="btn btn-ghost-light btn-sm" id="declineCookiesBtn">No Thanks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
+</html>
