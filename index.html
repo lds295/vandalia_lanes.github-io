@@ -70,6 +70,34 @@
   </header>
 
   <main id="top">
+    <!-- Top Announcement Spotlight (First thing visitors see when active) -->
+    <section class="announcements-section" id="announcementsSection" hidden aria-label="Important Announcements">
+      <div class="container">
+        <div class="ann-spotlight-shell" id="annSpotlightShell">
+          <div class="ann-spotlight-topbar">
+            <div class="ann-spotlight-label">
+              <span class="ann-pulse-dot" aria-hidden="true"></span>
+              <span id="annHeaderBadge">WHAT'S HAPPENING AT VANDALIA LANES</span>
+            </div>
+            <div class="ann-spotlight-controls">
+              <div class="ann-nav-group" id="annNavGroup" hidden>
+                <span class="ann-counter" id="annCounter">1 / 1</span>
+                <button type="button" class="ann-arrow-btn" id="annPrevBtn" aria-label="Previous announcement">&#8249;</button>
+                <button type="button" class="ann-arrow-btn" id="annNextBtn" aria-label="Next announcement">&#8250;</button>
+              </div>
+              <button type="button" class="ann-toggle-btn" id="annCollapseBtn" aria-expanded="true">Minimize</button>
+            </div>
+          </div>
+
+          <div class="ann-viewport" id="annViewport">
+            <div class="ann-track" id="announcementsList"></div>
+          </div>
+
+          <div class="ann-dots" id="annDots" hidden></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
@@ -111,9 +139,10 @@
 
         <div class="hero-visual reveal reveal-delay-1">
           <div class="hero-card">
-            <div class="hero-card-img-wrap">
+            <div class="hero-card-img-wrap zoomable-trigger" data-zoom-src="assets/images/lanes-interior.jpg" data-zoom-title="Inside Vandalia Lanes" data-zoom-caption="8 classic lanes with automatic scoring &amp; comfortable seating" role="button" tabindex="0" aria-label="Zoom in on Vandalia Lanes interior photo">
               <img src="assets/images/lanes-interior.jpg" alt="Inside Vandalia Lanes showing the 8 wooden bowling lanes, red and navy walls, and seating area" />
               <span class="hero-badge">8 Lanes &bull; Automatic Scoring</span>
+              <span class="zoom-hint" aria-hidden="true">&#128269; Zoom</span>
             </div>
             <div class="hero-card-body">
               <div class="hero-card-row">
@@ -156,13 +185,6 @@
             <p>Enjoy your meal lane-side, pick up on your way home, or call <a href="tel:5738287731">(573) 828-7731</a> for local delivery.</p>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- Live Announcements Banner (Populated when Admin posts an active announcement) -->
-    <section class="announcements-section" id="announcementsSection" hidden>
-      <div class="container">
-        <div class="announcements-list" id="announcementsList"></div>
       </div>
     </section>
 
@@ -550,11 +572,11 @@
         <div class="about-grid">
           <div class="about-media reveal">
             <div class="photo-stack">
-              <figure class="photo-main">
+              <figure class="photo-main zoomable-trigger" data-zoom-src="assets/images/hall-of-fame.jpg" data-zoom-title="Vandalia Hall of Fame Wall" data-zoom-caption="Celebrating decades of local Vandalia bowlers." role="button" tabindex="0" aria-label="Zoom in on Hall of Fame wall photo">
                 <img src="assets/images/hall-of-fame.jpg" alt="Vandalia Lanes community Hall of Fame portrait wall, bowling ball racks, and seating area" loading="lazy" />
                 <figcaption>Our Vandalia Hall of Fame wall &mdash; celebrating decades of local bowlers.</figcaption>
               </figure>
-              <figure class="photo-accent">
+              <figure class="photo-accent zoomable-trigger" data-zoom-src="assets/images/exterior-sign.jpg" data-zoom-title="1201 Highway P Entrance" data-zoom-caption="Vandalia Lanes exterior entrance sign on Highway P." role="button" tabindex="0" aria-label="Zoom in on Vandalia Lanes entrance photo">
                 <img src="assets/images/exterior-sign.jpg" alt="Vandalia Lanes exterior entrance sign on Highway P" loading="lazy" />
               </figure>
             </div>
@@ -751,9 +773,9 @@
               </div>
               <div id="closureHoursNotice" class="closure-hours-notice" hidden></div>
               <ul class="hours-list">
-                <li><span>Monday &ndash; Thursday</span><strong id="hoursMonThu">11:00 AM &ndash; 9:00 PM</strong></li>
-                <li><span>Friday &ndash; Saturday</span><strong id="hoursFriSat">11:00 AM &ndash; 10:00 PM</strong></li>
-                <li><span>Sunday</span><strong id="hoursSun">12:00 PM &ndash; 6:00 PM</strong></li>
+                <li id="hoursRowMonThu"><span>Monday &ndash; Thursday</span><strong id="hoursMonThu">11:00 AM &ndash; 9:00 PM</strong></li>
+                <li id="hoursRowFriSat"><span>Friday &ndash; Saturday</span><strong id="hoursFriSat">11:00 AM &ndash; 10:00 PM</strong></li>
+                <li id="hoursRowSun"><span>Sunday</span><strong id="hoursSun">12:00 PM &ndash; 6:00 PM</strong></li>
                 <li><span>Breakfast (when operating)</span><strong id="hoursBreakfast">6:30 AM &ndash; 11:00 AM</strong></li>
               </ul>
               <p class="hours-note">
@@ -904,6 +926,45 @@
       </div>
     </div>
   </div>
+
+  <!-- Image Zoom Lightbox Modal -->
+  <div class="modal-backdrop lightbox-backdrop" id="imageLightboxModal" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <div class="lightbox-title-wrap">
+          <h3 id="lightboxTitle">Photo Preview</h3>
+          <span id="lightboxCaption" class="lightbox-caption"></span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-btn" id="lightboxZoomOutBtn" aria-label="Zoom out">&minus;</button>
+          <span class="lightbox-zoom-level" id="lightboxZoomLabel">100%</span>
+          <button type="button" class="lightbox-btn" id="lightboxZoomInBtn" aria-label="Zoom in">+</button>
+          <button type="button" class="lightbox-btn lightbox-btn-text" id="lightboxResetBtn" aria-label="Reset zoom">Reset</button>
+          <button type="button" class="lightbox-btn lightbox-close" id="lightboxCloseBtn" aria-label="Close image viewer">&times;</button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage" id="lightboxStage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="Previous image">&#8249;</button>
+        <div class="lightbox-viewport" id="lightboxViewport">
+          <img id="lightboxImg" src="" alt="" draggable="false" />
+          <div id="lightboxFillerCard" class="lightbox-filler-card" hidden>
+            <div class="lightbox-filler-icon" id="lightboxFillerIcon" aria-hidden="true"></div>
+            <h4 id="lightboxFillerTitle"></h4>
+            <p id="lightboxFillerDesc"></p>
+          </div>
+        </div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="Next image">&#8250;</button>
+      </div>
+
+      <div class="lightbox-hint" id="lightboxHint">Tap or click photo to zoom &bull; Drag to pan when zoomed in</div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top" hidden>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
 
   <!-- Toast Notification -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

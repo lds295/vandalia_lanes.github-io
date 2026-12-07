@@ -226,11 +226,13 @@ DEFAULT_MENU = [
                 "name": "Hometown Dinner Plates",
                 "price": "$10 - $12",
                 "desc": "Rotating homestyle comfort dinners such as stuffed peppers, BBQ chicken, mashed potatoes & gravy, green beans, and hot biscuits.",
+                "image": "assets/images/dinner-plate.jpg",
             },
             {
                 "name": "Party Catering & Taco Bar",
                 "price": "Custom",
                 "desc": "Hot buffet spreads and taco bars available for booked parties and group gatherings.",
+                "image": "assets/images/party-spread.jpg",
             },
             {"name": "Coffee", "price": "$1.50", "desc": "Freshly brewed hot diner coffee."},
             {"name": "Orange Juice", "price": "$2.00", "desc": "Chilled glass of orange juice."},
@@ -239,6 +241,7 @@ DEFAULT_MENU = [
                 "name": "Cold Bottled & Canned Drinks",
                 "price": "Ask Bar",
                 "desc": "Ice-cold sodas, seltzers, and domestic beers stocked in our cooler.",
+                "image": "assets/images/cold-drinks.jpg",
             },
         ],
     },
@@ -601,7 +604,9 @@ def init_databases() -> None:
                 image_url TEXT NOT NULL DEFAULT '',
                 affected_dates TEXT NOT NULL DEFAULT '',
                 adjusted_hours TEXT NOT NULL DEFAULT '',
-                expires_at TEXT NOT NULL
+                expires_at TEXT NOT NULL,
+                priority TEXT NOT NULL DEFAULT 'featured',
+                cta_type TEXT NOT NULL DEFAULT 'auto'
             );
             """
         )
@@ -614,6 +619,12 @@ def init_databases() -> None:
             conn.execute("ALTER TABLE active_events ADD COLUMN shoe_rentals INTEGER NOT NULL DEFAULT 0")
         if "estimated_total" not in existing_cols:
             conn.execute("ALTER TABLE active_events ADD COLUMN estimated_total REAL NOT NULL DEFAULT 0.0")
+
+        ann_cols = {r[1] for r in conn.execute("PRAGMA table_info(announcements)").fetchall()}
+        if "priority" not in ann_cols:
+            conn.execute("ALTER TABLE announcements ADD COLUMN priority TEXT NOT NULL DEFAULT 'featured'")
+        if "cta_type" not in ann_cols:
+            conn.execute("ALTER TABLE announcements ADD COLUMN cta_type TEXT NOT NULL DEFAULT 'auto'")
 
         # Seed single admin account if not present
         row = conn.execute("SELECT id FROM admin_auth WHERE id = 1").fetchone()
@@ -1129,16 +1140,18 @@ def create_announcement(payload: dict[str, Any]) -> dict[str, Any]:
         "affected_dates": str(payload.get("affectedDates", "")).strip(),
         "adjusted_hours": str(payload.get("adjustedHours", "")).strip(),
         "expires_at": expires_at,
+        "priority": str(payload.get("priority", "featured")).strip() or "featured",
+        "cta_type": str(payload.get("ctaType", "auto")).strip() or "auto",
     }
     with get_active_conn() as conn:
         conn.execute(
             """
             INSERT INTO announcements (
                 id, created_at, type, title, message, image_url,
-                affected_dates, adjusted_hours, expires_at
+                affected_dates, adjusted_hours, expires_at, priority, cta_type
             ) VALUES (
                 :id, :created_at, :type, :title, :message, :image_url,
-                :affected_dates, :adjusted_hours, :expires_at
+                :affected_dates, :adjusted_hours, :expires_at, :priority, :cta_type
             )
             """,
             rec,
@@ -1150,7 +1163,11 @@ def list_active_announcements() -> list[dict[str, Any]]:
     now_iso = datetime.now().isoformat(timespec="seconds")
     with get_active_conn() as conn:
         rows = conn.execute(
-            "SELECT * FROM announcements WHERE expires_at > ? ORDER BY created_at DESC",
+            """
+            SELECT * FROM announcements
+            WHERE expires_at > ?
+            ORDER BY CASE WHEN priority = 'urgent' THEN 0 ELSE 1 END, created_at DESC
+            """,
             (now_iso,),
         ).fetchall()
         return [dict(r) for r in rows]

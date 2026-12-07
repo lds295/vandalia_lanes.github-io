@@ -113,12 +113,12 @@
       note: 'Call (573) 828-7731 for daily availability & party spreads',
       items: [
         { name: 'Friday Fish Fry', price: '$10.00', desc: 'Our famous Friday special: two golden fillets served with your choice of two sides.', badge: 'Fan Favorite' },
-        { name: 'Hometown Dinner Plates', price: '$10 - $12', desc: 'Rotating homestyle comfort dinners such as stuffed peppers, BBQ chicken, mashed potatoes & gravy, green beans, and hot biscuits.' },
-        { name: 'Party Catering & Taco Bar', price: 'Custom', desc: 'Hot buffet spreads and taco bars available for booked parties and group gatherings.' },
+        { name: 'Hometown Dinner Plates', price: '$10 - $12', desc: 'Rotating homestyle comfort dinners such as stuffed peppers, BBQ chicken, mashed potatoes & gravy, green beans, and hot biscuits.', image: 'assets/images/dinner-plate.jpg' },
+        { name: 'Party Catering & Taco Bar', price: 'Custom', desc: 'Hot buffet spreads and taco bars available for booked parties and group gatherings.', image: 'assets/images/party-spread.jpg' },
         { name: 'Coffee', price: '$1.50', desc: 'Freshly brewed hot diner coffee.' },
         { name: 'Orange Juice', price: '$2.00', desc: 'Chilled glass of orange juice.' },
         { name: 'Milk', price: '$1.50', desc: 'Cold glass of milk.' },
-        { name: 'Cold Bottled & Canned Drinks', price: 'Ask Bar', desc: 'Ice-cold sodas, seltzers, and domestic beers stocked in our cooler.' }
+        { name: 'Cold Bottled & Canned Drinks', price: 'Ask Bar', desc: 'Ice-cold sodas, seltzers, and domestic beers stocked in our cooler.', image: 'assets/images/cold-drinks.jpg' }
       ]
     }
   ];
@@ -239,39 +239,191 @@
     }
   }
 
+  let annSlideIdx = 0;
+  let annAutoTimer = null;
+
+  function resolveAnnouncementCTA(a) {
+    const cta = a.cta_type || 'auto';
+    const typeLower = String(a.type || '').toLowerCase();
+    const chosen =
+      cta === 'auto'
+        ? typeLower.includes('food')
+          ? 'menu'
+          : typeLower.includes('closure')
+          ? 'hours'
+          : 'call'
+        : cta;
+
+    if (chosen === 'none') return '';
+    if (chosen === 'menu') return `<a href="#menu" class="btn btn-gold btn-sm">Explore Menu</a>`;
+    if (chosen === 'hours') return `<a href="#contact" class="btn btn-gold btn-sm">See Operating Hours</a>`;
+    if (chosen === 'maps') return `<button type="button" class="btn btn-gold btn-sm location-trigger" data-open-maps>Get Directions</button>`;
+    if (chosen === 'gallery') return `<a href="#gallery" class="btn btn-gold btn-sm">View Photos</a>`;
+    return `<a href="tel:5738287731" class="btn btn-gold btn-sm">Call (573) 828-7731</a>`;
+  }
+
+  function formatAnnExpireLabel(isoStr) {
+    if (!isoStr) return '';
+    try {
+      const dt = new Date(isoStr);
+      return 'Thru ' + dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    } catch {
+      return '';
+    }
+  }
+
   function renderAnnouncements(list) {
     ANNOUNCEMENTS_DATA = Array.isArray(list) ? list : [];
     const section = document.getElementById('announcementsSection');
-    const container = document.getElementById('announcementsList');
+    const shell = document.getElementById('annSpotlightShell');
+    const track = document.getElementById('announcementsList');
+    const navGroup = document.getElementById('annNavGroup');
+    const dotsEl = document.getElementById('annDots');
+    const counterEl = document.getElementById('annCounter');
+    const headerBadge = document.getElementById('annHeaderBadge');
+    const prevBtn = document.getElementById('annPrevBtn');
+    const nextBtn = document.getElementById('annNextBtn');
+    const collapseBtn = document.getElementById('annCollapseBtn');
     const closureNotice = document.getElementById('closureHoursNotice');
 
-    if (section && container) {
+    function updateAnnSlide() {
+      if (!track || !ANNOUNCEMENTS_DATA.length) return;
+      annSlideIdx = ((annSlideIdx % ANNOUNCEMENTS_DATA.length) + ANNOUNCEMENTS_DATA.length) % ANNOUNCEMENTS_DATA.length;
+      track.style.transform = `translateX(-${annSlideIdx * 100}%)`;
+      if (counterEl) counterEl.textContent = `${annSlideIdx + 1} / ${ANNOUNCEMENTS_DATA.length}`;
+      if (dotsEl) {
+        dotsEl.querySelectorAll('.carousel-dot').forEach((d, idx) => d.classList.toggle('active', idx === annSlideIdx));
+      }
+      const cur = ANNOUNCEMENTS_DATA[annSlideIdx];
+      const isUrgent = cur.priority === 'urgent' || String(cur.type || '').toLowerCase().includes('closure');
+      if (shell) shell.classList.toggle('ann-urgent-mode', isUrgent);
+      if (headerBadge) {
+        headerBadge.textContent = isUrgent ? 'IMPORTANT SCHEDULE ALERT' : "WHAT'S HAPPENING AT VANDALIA LANES";
+      }
+    }
+
+    if (section && track) {
+      clearInterval(annAutoTimer);
       if (!ANNOUNCEMENTS_DATA.length) {
         section.hidden = true;
-        container.innerHTML = '';
+        track.innerHTML = '';
       } else {
         section.hidden = false;
-        container.innerHTML = ANNOUNCEMENTS_DATA.map((a) => {
+        annSlideIdx = 0;
+
+        track.innerHTML = ANNOUNCEMENTS_DATA.map((a, idx) => {
           const isClosure = String(a.type || '').toLowerCase().includes('closure');
           const imgHTML = a.image_url
-            ? `<img src="${escapeHTML(a.image_url)}" alt="${escapeHTML(a.title)}" class="announcement-thumb" loading="lazy" />`
+            ? `<div class="announcement-photo-box zoomable-trigger" data-zoom-src="${escapeHTML(a.image_url)}" data-zoom-title="${escapeHTML(a.title)}" data-zoom-caption="${escapeHTML(a.message)}" tabindex="0" role="button" aria-label="Zoom in on ${escapeHTML(a.title)} photo">
+                 <img src="${escapeHTML(a.image_url)}" alt="${escapeHTML(a.title)}" loading="lazy" />
+                 <span class="zoom-hint" aria-hidden="true">&#128269; Zoom</span>
+               </div>`
             : '';
           const schedChip =
             a.affected_dates || a.adjusted_hours
-              ? `<div class="announcement-schedule-chip">${escapeHTML(a.affected_dates || 'Schedule Update')}${a.adjusted_hours ? ' &bull; ' + escapeHTML(a.adjusted_hours) : ''}</div>`
+              ? `<div class="announcement-schedule-chip">&#128197; ${escapeHTML(a.affected_dates || 'Schedule Update')}${a.adjusted_hours ? ' &bull; ' + escapeHTML(a.adjusted_hours) : ''}</div>`
               : '';
+          const expireText = formatAnnExpireLabel(a.expires_at);
+          const ctaHTML = resolveAnnouncementCTA(a);
           return `
-            <article class="announcement-card ${isClosure ? 'announcement-card-closure' : ''}">
-              ${imgHTML}
-              <div class="announcement-body">
-                <span class="announcement-type-pill">${escapeHTML(a.type || 'Announcement')}</span>
-                <h3>${escapeHTML(a.title)}</h3>
-                <p>${escapeHTML(a.message)}</p>
-                ${schedChip}
-              </div>
-            </article>
+            <div class="ann-slide">
+              <article class="announcement-spotlight-card ${isClosure ? 'announcement-card-closure' : ''} ${a.image_url ? '' : 'no-image'}">
+                <div class="announcement-body">
+                  <div class="announcement-spotlight-badges">
+                    <span class="announcement-type-pill">${escapeHTML(a.type || 'Announcement')}</span>
+                    ${expireText ? `<span class="announcement-expire-tag">${escapeHTML(expireText)}</span>` : ''}
+                  </div>
+                  <h3>${escapeHTML(a.title)}</h3>
+                  <p>${escapeHTML(a.message)}</p>
+                  ${schedChip}
+                  <div class="announcement-cta-row">
+                    ${ctaHTML}
+                    <button type="button" class="btn btn-ghost-light btn-sm" data-ann-share="${idx}">Share</button>
+                  </div>
+                </div>
+                ${imgHTML}
+              </article>
+            </div>
           `;
         }).join('');
+
+        // Wire Share & Maps buttons inside announcements
+        track.querySelectorAll('[data-ann-share]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const ann = ANNOUNCEMENTS_DATA[Number(btn.dataset.annShare)];
+            if (!ann) return;
+            const shareText = `Vandalia Lanes — ${ann.title}: ${ann.message}`;
+            if (navigator.share) {
+              try {
+                await navigator.share({ title: `Vandalia Lanes: ${ann.title}`, text: shareText, url: window.location.href });
+                return;
+              } catch {}
+            }
+            try {
+              await navigator.clipboard.writeText(`${shareText} (${window.location.href})`);
+              showToast('Announcement copied to share!');
+            } catch {
+              showToast('Ready to share Vandalia Lanes!');
+            }
+          });
+        });
+
+        track.querySelectorAll('[data-open-maps]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const mapsModal = document.getElementById('mapsModal');
+            if (mapsModal) mapsModal.hidden = false;
+          });
+        });
+
+        const multi = ANNOUNCEMENTS_DATA.length > 1;
+        if (navGroup) navGroup.hidden = !multi;
+        if (dotsEl) {
+          dotsEl.hidden = !multi;
+          dotsEl.innerHTML = multi
+            ? ANNOUNCEMENTS_DATA.map(
+                (a, idx) => `<button type="button" class="carousel-dot ${idx === 0 ? 'active' : ''}" data-ann-dot="${idx}" aria-label="View announcement ${idx + 1}"></button>`
+              ).join('')
+            : '';
+          dotsEl.querySelectorAll('[data-ann-dot]').forEach((dot) => {
+            dot.addEventListener('click', () => {
+              annSlideIdx = Number(dot.dataset.annDot);
+              updateAnnSlide();
+            });
+          });
+        }
+
+        if (prevBtn && !prevBtn.dataset.bound) {
+          prevBtn.dataset.bound = '1';
+          prevBtn.addEventListener('click', () => {
+            annSlideIdx--;
+            updateAnnSlide();
+          });
+        }
+        if (nextBtn && !nextBtn.dataset.bound) {
+          nextBtn.dataset.bound = '1';
+          nextBtn.addEventListener('click', () => {
+            annSlideIdx++;
+            updateAnnSlide();
+          });
+        }
+        if (collapseBtn && shell && !collapseBtn.dataset.bound) {
+          collapseBtn.dataset.bound = '1';
+          collapseBtn.addEventListener('click', () => {
+            const collapsed = shell.classList.toggle('is-collapsed');
+            collapseBtn.textContent = collapsed ? 'Show Notice' : 'Minimize';
+            collapseBtn.setAttribute('aria-expanded', String(!collapsed));
+          });
+        }
+
+        updateAnnSlide();
+        if (multi) {
+          annAutoTimer = setInterval(() => {
+            if (shell && !shell.matches(':hover') && !shell.classList.contains('is-collapsed')) {
+              annSlideIdx++;
+              updateAnnSlide();
+            }
+          }, 7000);
+        }
       }
     }
 
@@ -322,7 +474,7 @@
   let menuSlideIndex = 0;
 
   function getMenuItemsPerSlide() {
-    if (window.innerWidth <= 640) return 3;
+    if (window.innerWidth <= 640) return 2;
     if (window.innerWidth <= 960) return 4;
     return 6;
   }
@@ -438,19 +590,20 @@
 
     track.innerHTML = menuSlides
       .map(
-        (slide) => `
+        (slide, sIdx) => `
         <div class="menu-slide">
           <div class="menu-slide-grid">
             ${slide.items
-              .map((item) => {
+              .map((item, iIdx) => {
                 const badgeHTML = item.badge ? `<span class="menu-badge">${escapeHTML(item.badge)}</span>` : '';
                 const addonsHTML =
                   item.addons && item.addons.length
                     ? `<div class="menu-addons">${item.addons.map((a) => `<span class="addon-chip">${escapeHTML(a)}</span>`).join('')}</div>`
                     : '';
+                const icon = getCategoryFillerIcon(slide.filterKey, item.name);
                 const thumbHTML = item.image
-                  ? `<div class="menu-thumb"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" /></div>`
-                  : `<div class="menu-thumb" aria-hidden="true"><span class="menu-thumb-filler">${getCategoryFillerIcon(slide.filterKey, item.name)}</span></div>`;
+                  ? `<button type="button" class="menu-thumb" data-menu-zoom="${sIdx}:${iIdx}" aria-label="Zoom photo of ${escapeHTML(item.name)}"><img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name)}" loading="lazy" /><span class="menu-thumb-zoom-dot" aria-hidden="true">+</span></button>`
+                  : `<button type="button" class="menu-thumb" data-menu-zoom="${sIdx}:${iIdx}" aria-label="Preview ${escapeHTML(item.name)}"><span class="menu-thumb-filler" aria-hidden="true">${icon}</span><span class="menu-thumb-zoom-dot" aria-hidden="true">+</span></button>`;
                 return `
                   <article class="menu-card">
                     <div class="menu-card-row">
@@ -473,6 +626,26 @@
       `
       )
       .join('');
+
+    track.querySelectorAll('[data-menu-zoom]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const allItems = menuSlides.flatMap((s) =>
+          s.items.map((it) => ({
+            src: it.image || '',
+            icon: getCategoryFillerIcon(s.filterKey, it.name),
+            title: `${it.name} — ${it.price}`,
+            caption: it.desc || s.title
+          }))
+        );
+        const [sIdx, iIdx] = btn.dataset.menuZoom.split(':').map(Number);
+        let flatIdx = 0;
+        for (let k = 0; k < sIdx; k++) flatIdx += menuSlides[k].items.length;
+        flatIdx += iIdx;
+        if (typeof window.__vlOpenLightbox === 'function') {
+          window.__vlOpenLightbox(allItems, flatIdx);
+        }
+      });
+    });
 
     if (dotsEl) {
       dotsEl.innerHTML = menuSlides
@@ -644,8 +817,40 @@
       }
     }
 
-    function rebuild() {
+    function bindSlideClicks() {
       slides = Array.from(track.querySelectorAll('.gallery-slide'));
+      slides.forEach((slide, idx) => {
+        if (slide.dataset.zoomBound) return;
+        slide.dataset.zoomBound = '1';
+        slide.setAttribute('tabindex', '0');
+        slide.setAttribute('role', 'button');
+        const openSlideZoom = () => {
+          const items = Array.from(track.querySelectorAll('.gallery-slide')).map((el) => {
+            const im = el.querySelector('img');
+            const st = el.querySelector('figcaption strong');
+            const sp = el.querySelector('figcaption span');
+            return {
+              src: im ? im.getAttribute('src') : '',
+              title: st ? st.textContent : 'Vandalia Lanes',
+              caption: sp ? sp.textContent : ''
+            };
+          });
+          if (typeof window.__vlOpenLightbox === 'function') {
+            window.__vlOpenLightbox(items, idx);
+          }
+        };
+        slide.addEventListener('click', openSlideZoom);
+        slide.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSlideZoom();
+          }
+        });
+      });
+    }
+
+    function rebuild() {
+      bindSlideClicks();
       currentIdx = 0;
       renderDots();
       updateGallery();
@@ -688,6 +893,14 @@
       renderDots();
       updateGallery();
     });
+
+    if (viewport && 'ResizeObserver' in window) {
+      const ro = new ResizeObserver(() => {
+        renderDots();
+        updateGallery();
+      });
+      ro.observe(viewport);
+    }
 
     rebuild();
   }
@@ -1466,11 +1679,164 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const lightbox = document.getElementById('imageLightboxModal');
+        if (lightbox && !lightbox.hidden) {
+          lightbox.hidden = true;
+          document.body.style.overflow = '';
+          return;
+        }
         const preModal = document.getElementById('preConfirmModal');
         if (preModal && !preModal.hidden) preModal.hidden = true;
         if (confirmModal && !confirmModal.hidden) confirmModal.hidden = true;
         if (mapsModal && !mapsModal.hidden) mapsModal.hidden = true;
       }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     6B. Full-Screen Image Zoom Lightbox (Food Menu & Individual Photos)
+     ------------------------------------------------------------------------ */
+  function initImageLightbox() {
+    const modal = document.getElementById('imageLightboxModal');
+    const imgEl = document.getElementById('lightboxImg');
+    const viewport = document.getElementById('lightboxViewport');
+    const titleEl = document.getElementById('lightboxTitle');
+    const captionEl = document.getElementById('lightboxCaption');
+    const zoomLabel = document.getElementById('lightboxZoomLabel');
+    const zoomInBtn = document.getElementById('lightboxZoomInBtn');
+    const zoomOutBtn = document.getElementById('lightboxZoomOutBtn');
+    const resetBtn = document.getElementById('lightboxResetBtn');
+    const closeBtn = document.getElementById('lightboxCloseBtn');
+    const prevBtn = document.getElementById('lightboxPrevBtn');
+    const nextBtn = document.getElementById('lightboxNextBtn');
+    const fillerCard = document.getElementById('lightboxFillerCard');
+    const fillerIcon = document.getElementById('lightboxFillerIcon');
+    const fillerTitle = document.getElementById('lightboxFillerTitle');
+    const fillerDesc = document.getElementById('lightboxFillerDesc');
+    const hintEl = document.getElementById('lightboxHint');
+    if (!modal || !imgEl) return;
+
+    let items = [];
+    let currentIdx = 0;
+    let zoom = 1;
+
+    function applyZoom(nextZoom) {
+      zoom = Math.max(1, Math.min(3, Number(nextZoom.toFixed(2))));
+      imgEl.style.transform = `scale(${zoom})`;
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+      if (viewport) viewport.classList.toggle('is-zoomed', zoom > 1);
+    }
+
+    function renderCurrent() {
+      const item = items[currentIdx];
+      if (!item) return;
+      applyZoom(1);
+
+      if (titleEl) titleEl.textContent = item.title || 'Photo Preview';
+      if (captionEl) captionEl.textContent = item.caption || '';
+
+      if (item.src) {
+        imgEl.hidden = false;
+        imgEl.src = item.src;
+        imgEl.alt = item.title || 'Vandalia Lanes photo';
+        if (fillerCard) fillerCard.hidden = true;
+        if (hintEl) hintEl.textContent = 'Tap or click photo to zoom • Drag or scroll to pan when zoomed in';
+      } else {
+        imgEl.hidden = true;
+        imgEl.src = '';
+        if (fillerCard) {
+          fillerCard.hidden = false;
+          if (fillerIcon) fillerIcon.textContent = item.icon || '🍽️';
+          if (fillerTitle) fillerTitle.textContent = item.title || '';
+          if (fillerDesc) fillerDesc.textContent = item.caption || 'No photo added for this item yet.';
+        }
+        if (hintEl) hintEl.textContent = 'Use arrows to browse menu items';
+      }
+
+      const multi = items.length > 1;
+      if (prevBtn) prevBtn.style.display = multi ? 'grid' : 'none';
+      if (nextBtn) nextBtn.style.display = multi ? 'grid' : 'none';
+    }
+
+    function openLightbox(list, startIndex = 0) {
+      items = Array.isArray(list) ? list : [list];
+      currentIdx = Math.max(0, Math.min(startIndex, items.length - 1));
+      renderCurrent();
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    window.__vlOpenLightbox = openLightbox;
+
+    zoomInBtn?.addEventListener('click', () => applyZoom(zoom + 0.5));
+    zoomOutBtn?.addEventListener('click', () => applyZoom(zoom - 0.5));
+    resetBtn?.addEventListener('click', () => applyZoom(1));
+    closeBtn?.addEventListener('click', closeLightbox);
+
+    imgEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyZoom(zoom > 1 ? 1 : 2);
+    });
+
+    prevBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIdx = (currentIdx - 1 + items.length) % items.length;
+      renderCurrent();
+    });
+
+    nextBtn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      currentIdx = (currentIdx + 1) % items.length;
+      renderCurrent();
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal || e.target === viewport) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (modal.hidden) return;
+      if (e.key === 'ArrowLeft' && items.length > 1) {
+        currentIdx = (currentIdx - 1 + items.length) % items.length;
+        renderCurrent();
+      } else if (e.key === 'ArrowRight' && items.length > 1) {
+        currentIdx = (currentIdx + 1) % items.length;
+        renderCurrent();
+      } else if (e.key === '+' || e.key === '=') {
+        applyZoom(zoom + 0.5);
+      } else if (e.key === '-') {
+        applyZoom(zoom - 0.5);
+      }
+    });
+
+    // Delegate click/keyboard for all individual zoomable photos (Hero, About, Announcements)
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('.zoomable-trigger');
+      if (!trigger) return;
+      const src = trigger.dataset.zoomSrc || trigger.getAttribute('src');
+      if (!src) return;
+      openLightbox(
+        [{ src, title: trigger.dataset.zoomTitle || 'Vandalia Lanes', caption: trigger.dataset.zoomCaption || '' }],
+        0
+      );
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const trigger = e.target.closest('.zoomable-trigger');
+      if (!trigger) return;
+      e.preventDefault();
+      const src = trigger.dataset.zoomSrc || trigger.getAttribute('src');
+      if (!src) return;
+      openLightbox(
+        [{ src, title: trigger.dataset.zoomTitle || 'Vandalia Lanes', caption: trigger.dataset.zoomCaption || '' }],
+        0
+      );
     });
   }
 
@@ -1506,15 +1872,23 @@
         menuToggle.setAttribute('aria-expanded', String(isOpen));
       });
       mobileNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
           mobileNav.classList.remove('open');
           menuToggle.classList.remove('open');
           menuToggle.setAttribute('aria-expanded', 'false');
+          if (href && href.startsWith('#')) {
+            const target = document.querySelector(href);
+            if (target) {
+              e.preventDefault();
+              setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+          }
         });
       });
     }
 
-    // Bidirectional reveal: animates smoothly BOTH scrolling down AND scrolling up!
+    // Smooth bidirectional reveal: smoothly enters both scrolling down AND scrolling up
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -1524,7 +1898,6 @@
             if (entry.isIntersecting) {
               el.classList.add('visible');
             } else {
-              // Prepare element for smooth re-entry from top or bottom
               el.classList.remove('visible');
               if (entry.boundingClientRect.top < 0) {
                 el.classList.add('reveal-from-top');
@@ -1534,11 +1907,36 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
+        { threshold: 0.01, rootMargin: '18px 0px 18px 0px' }
       );
       revealEls.forEach((el) => observer.observe(el));
     } else {
       revealEls.forEach((el) => el.classList.add('visible'));
+    }
+
+    // Highlight Today's Operating Hours row automatically
+    const day = new Date().getDay(); // 0=Sun, 1..4=Mon-Thu, 5..6=Fri-Sat
+    const todayRowId = day === 0 ? 'hoursRowSun' : day >= 5 ? 'hoursRowFriSat' : 'hoursRowMonThu';
+    const todayRow = document.getElementById(todayRowId);
+    if (todayRow) {
+      todayRow.classList.add('today-row');
+      const labelSpan = todayRow.querySelector('span');
+      if (labelSpan && !labelSpan.querySelector('.today-badge')) {
+        labelSpan.insertAdjacentHTML('beforeend', '<span class="today-badge">Today</span>');
+      }
+    }
+
+    // Back-to-Top Floating Button
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    if (backToTopBtn) {
+      const toggleTopBtn = () => {
+        backToTopBtn.hidden = window.scrollY < 450;
+      };
+      window.addEventListener('scroll', toggleTopBtn, { passive: true });
+      toggleTopBtn();
+      backToTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     }
 
     // Active nav link highlight
@@ -1746,16 +2144,33 @@
       if (activeAdminTab === 'announcements') {
         body.innerHTML = `
           <form id="adminAnnouncementForm" class="admin-card">
-            <h3 style="margin-bottom:0.85rem;">Post a New Announcement</h3>
+            <h3 style="margin-bottom:0.55rem;">Post a New Announcement</h3>
+            <div style="font-size:0.78rem;color:#637387;margin-bottom:0.45rem;">Quick Templates (tap to pre-fill):</div>
+            <div class="admin-templates-bar">
+              <button type="button" class="admin-mini-btn" data-ann-tpl="fish">Friday Fish Fry</button>
+              <button type="button" class="admin-mini-btn" data-ann-tpl="closure">Temporary Closure</button>
+              <button type="button" class="admin-mini-btn" data-ann-tpl="breakfast">Weekend Breakfast</button>
+              <button type="button" class="admin-mini-btn" data-ann-tpl="party">Private Party Booking</button>
+            </div>
             <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Announcement Type</label>
                 <select name="type" id="annTypeSelect" class="form-input form-input-light">
                   <option value="New Food / Special">New Food / Special</option>
                   <option value="Temporary Closure / Hours">Temporary Closure / Hours Update</option>
+                  <option value="Event / League Night">Event / League Night</option>
                   <option value="General Announcement">General Announcement</option>
                 </select>
               </div>
+              <div class="form-group">
+                <label class="form-label">Style / Priority</label>
+                <select name="priority" id="annPrioritySelect" class="form-input form-input-light">
+                  <option value="featured" selected>Exciting Gold Spotlight</option>
+                  <option value="urgent">Urgent Alert (Red Highlight + Pin First)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
               <div class="form-group">
                 <label class="form-label">Show On Website For</label>
                 <select name="durationHours" id="annDurationSelect" class="form-input form-input-light">
@@ -1764,6 +2179,18 @@
                   <option value="168">7 Days</option>
                   <option value="336">14 Days</option>
                   <option value="custom">Custom End Date &amp; Time</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Action Button</label>
+                <select name="ctaType" id="annCtaSelect" class="form-input form-input-light">
+                  <option value="auto" selected>Smart Default</option>
+                  <option value="menu">Explore Menu</option>
+                  <option value="hours">See Operating Hours</option>
+                  <option value="call">Call (573) 828-7731</option>
+                  <option value="maps">Get Directions</option>
+                  <option value="gallery">View Photos</option>
+                  <option value="none">No Button</option>
                 </select>
               </div>
             </div>
@@ -2164,11 +2591,68 @@
       body.querySelector('#refreshEvBtn')?.addEventListener('click', refreshAdminData);
       body.querySelector('#exportCsvBtn')?.addEventListener('click', exportArchivedCSV);
 
-      // Announcements Form & Delete
+      // Announcements Quick Templates, Form & Delete
+      const annForm = body.querySelector('#adminAnnouncementForm');
       const annType = body.querySelector('#annTypeSelect');
       const annClosure = body.querySelector('#annClosureFields');
-      annType?.addEventListener('change', () => {
-        if (annClosure) annClosure.hidden = !annType.value.toLowerCase().includes('closure');
+      const annPriority = body.querySelector('#annPrioritySelect');
+      const annCta = body.querySelector('#annCtaSelect');
+
+      const syncClosureFields = () => {
+        if (annClosure && annType) {
+          annClosure.hidden = !annType.value.toLowerCase().includes('closure');
+        }
+      };
+
+      annType?.addEventListener('change', syncClosureFields);
+
+      body.querySelectorAll('[data-ann-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!annForm) return;
+          const tpl = btn.dataset.annTpl;
+          const presets = {
+            fish: {
+              type: 'New Food / Special',
+              priority: 'featured',
+              ctaType: 'menu',
+              title: '$10 Friday Fish Fry Is On!',
+              message: 'Come enjoy two crispy golden fillets and two classic sides for just $10. Dine-in, takeout, or call (573) 828-7731 for local delivery!'
+            },
+            closure: {
+              type: 'Temporary Closure / Hours',
+              priority: 'urgent',
+              ctaType: 'hours',
+              title: 'Temporary Schedule Update',
+              message: 'Please note our adjusted hours below. Call (573) 828-7731 or check Facebook before heading over!',
+              affectedDates: 'This Weekend',
+              adjustedHours: 'Closed — Reopening Normal Hours Soon'
+            },
+            breakfast: {
+              type: 'New Food / Special',
+              priority: 'featured',
+              ctaType: 'menu',
+              title: 'Hot Homestyle Breakfast (6:30 AM – 11 AM)',
+              message: 'Start your morning with the $7.50 Vandalia Special, loaded Farmers Omelettes, Biscuits & Gravy, and fresh hot coffee!'
+            },
+            party: {
+              type: 'Event / League Night',
+              priority: 'featured',
+              ctaType: 'call',
+              title: 'Book Your Birthday or Private Party!',
+              message: 'Reserve lanes for your birthday, youth group, or family gathering — hot taco bars, burgers, and baskets available. Call (573) 828-7731!'
+            }
+          };
+          const p = presets[tpl];
+          if (!p) return;
+          if (annType) annType.value = p.type;
+          if (annPriority) annPriority.value = p.priority;
+          if (annCta) annCta.value = p.ctaType;
+          annForm.querySelector('[name="title"]').value = p.title;
+          annForm.querySelector('[name="message"]').value = p.message;
+          if (p.affectedDates) annForm.querySelector('[name="affectedDates"]').value = p.affectedDates;
+          if (p.adjustedHours) annForm.querySelector('[name="adjustedHours"]').value = p.adjustedHours;
+          syncClosureFields();
+        });
       });
 
       const annDur = body.querySelector('#annDurationSelect');
@@ -2177,7 +2661,7 @@
         if (annCustomExp) annCustomExp.hidden = annDur.value !== 'custom';
       });
 
-      body.querySelector('#adminAnnouncementForm')?.addEventListener('submit', async (e) => {
+      annForm?.addEventListener('submit', async (e) => {
         e.preventDefault();
         const fd = new FormData(e.target);
         let imageUrl = '';
@@ -2188,6 +2672,8 @@
         const durVal = fd.get('durationHours');
         const payload = {
           type: fd.get('type'),
+          priority: fd.get('priority') || 'featured',
+          ctaType: fd.get('ctaType') || 'auto',
           title: fd.get('title'),
           message: fd.get('message'),
           affectedDates: fd.get('affectedDates') || '',
@@ -2447,6 +2933,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
     initUIEffects();
+    initImageLightbox();
     initCookieBanner();
     initMenuControls();
     initGalleryCarousel();
